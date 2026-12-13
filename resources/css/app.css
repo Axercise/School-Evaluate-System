@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Helvetica Neue', 'Noto Sans Thai', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --color-brand: #FF67A4;
+    --color-brand-dark: #E54B8B;
+    --color-brand-soft: #FFF0F6;
+    --color-surface: #F7F7F8;
+    --color-rule: #E5E5E7;
+    --color-ink: #111111;
+    --color-muted: #52525B;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background-color: #FFFFFF;
+        color: #111111;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        margin: 0;
+        background-color: #FFFFFF;
+        color: #111111;
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tepleela Pink Likert rating cells */
+.likert-cell input[type="radio"]:checked + span {
+    background-color: #FF67A4;
+    color: #FFFFFF;
+    border-color: #FF67A4;
+}
+
+.likert-cell input[type="radio"]:focus-visible + span {
+    outline: 2px solid #FF67A4;
+    outline-offset: 2px;
+}
