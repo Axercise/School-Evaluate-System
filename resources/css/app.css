@@ -34,7 +34,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Tepleela Pink Likert rating cells */
+/* Pink Likert rating cells */
 .likert-cell input[type="radio"]:checked + span {
     background-color: #FF67A4;
     color: #FFFFFF;

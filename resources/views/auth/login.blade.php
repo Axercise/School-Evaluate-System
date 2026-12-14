@@ -7,9 +7,9 @@
     {{-- Left editorial authentication column --}}
     <div class="lg:col-span-5 flex flex-col justify-between px-8 sm:px-12 lg:px-14 py-10 border-b lg:border-b-0 lg:border-r border-[#E5E5E7] bg-white">
         <div class="flex items-center gap-4">
-            <img src="{{ asset('img/tepleela_logo.png') }}" alt="ตราโรงเรียนเทพลีลา" class="w-14 h-14 object-contain">
+            <img src="{{ asset('img/logo.svg') }}" alt="School Evaluate System" class="w-12 h-12 object-contain">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#FF67A4]">โรงเรียนเทพลีลา</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#FF67A4]">School Evaluate System</p>
                 <h1 class="text-xl font-bold tracking-tight text-[#111111]">ระบบประเมินการสอนครูผู้สอน</h1>
             </div>
         </div>
@@ -82,8 +82,8 @@
         </div>
 
         <div class="pt-6 border-t border-[#E5E5E7] text-xs text-[#52525B] space-y-1">
-            <p class="font-medium text-[#111111]">พัฒนาและดูแลระบบโดย นายอนรรฆ สาสุข</p>
-            <p>Copyright &copy; Tammadon Suksa. All rights reserved.</p>
+            <p class="font-medium text-[#111111]">School Evaluate System</p>
+            <p>ระบบประเมินการสอนครูผู้สอนออนไลน์</p>
         </div>
     </div>
 

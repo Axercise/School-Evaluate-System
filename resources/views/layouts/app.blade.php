@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'ระบบประเมินการสอนครูผู้สอน') — โรงเรียนเทพลีลา</title>
-    <link rel="icon" type="image/png" href="{{ asset('img/tepleela_logo.png') }}">
+    <title>@yield('title', 'ระบบประเมินการสอนครูผู้สอน') — School Evaluate System</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/logo.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,10 +21,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
                 <a href="{{ route($authUser->dashboardRoute()) }}" class="flex items-center gap-3 shrink-0 group">
-                    <img src="{{ asset('img/tepleela_logo.png') }}" alt="โรงเรียนเทพลีลา" class="h-10 w-10 object-contain">
+                    <img src="{{ asset('img/logo.svg') }}" alt="School Evaluate System" class="h-9 w-9 object-contain">
                     <div class="leading-tight">
                         <div class="text-sm font-bold tracking-tight text-[#111111] group-hover:text-[#FF67A4] transition-colors">
-                            โรงเรียนเทพลีลา
+                            School Evaluate System
                         </div>
                         <div class="text-xs text-[#52525B]">ระบบประเมินการสอนครูผู้สอน</div>
                     </div>
@@ -124,8 +124,8 @@
 
     <footer class="border-t border-[#E5E5E7] bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#52525B]">
-            <span>โรงเรียนเทพลีลา — ระบบประเมินการสอนครูผู้สอน</span>
-            <span class="tabular-nums">พัฒนาและดูแลระบบโดย นายอนรรฆ สาสุข · Laravel &amp; Tailwind CSS</span>
+            <span>School Evaluate System — ระบบประเมินการสอนครูผู้สอน</span>
+            <span class="tabular-nums">Laravel · Blade · Tailwind CSS</span>
         </div>
     </footer>
 </body>
