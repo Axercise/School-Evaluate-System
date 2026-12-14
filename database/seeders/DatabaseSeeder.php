@@ -80,6 +80,18 @@ class DatabaseSeeder extends Seeder
             'role' => 'teacher',
         ]);
 
+        $mockTeacher = User::create([
+            'prefix' => 'นางสาว',
+            'firstname' => 'คุณครู',
+            'lastname' => 'ทดสอบ',
+            'class' => null,
+            'no' => null,
+            'first_pass_id' => '11111',
+            'citizen_id_masked' => User::maskCitizenId('1111111111111'),
+            'password' => '1111111111111',
+            'role' => 'teacher',
+        ]);
+
         $student1 = User::create([
             'prefix' => 'นาย',
             'firstname' => 'ธนภัทร',
@@ -116,6 +128,18 @@ class DatabaseSeeder extends Seeder
             'role' => 'student',
         ]);
 
+        $mockStudent = User::create([
+            'prefix' => 'นาย',
+            'firstname' => 'นักเรียน',
+            'lastname' => 'ทดสอบ',
+            'class' => '4/1',
+            'no' => '99',
+            'first_pass_id' => '00000',
+            'citizen_id_masked' => User::maskCitizenId('0000000000000'),
+            'password' => '0000000000000',
+            'role' => 'student',
+        ]);
+
         $subjMath = Subject::create(['subject_code' => 'ค31101', 'subject_name' => 'คณิตศาสตร์พื้นฐาน']);
         $subjSci = Subject::create(['subject_code' => 'ว31101', 'subject_name' => 'วิทยาศาสตร์กายภาพ']);
         $subjThai = Subject::create(['subject_code' => 'ท31101', 'subject_name' => 'ภาษาไทย']);
@@ -125,6 +149,7 @@ class DatabaseSeeder extends Seeder
         StudentSubject::create(['academic_term_id' => $activeTerm->id, 'class' => '4/1', 'subject_id' => $subjMath->id, 'teacher_id' => $teacher1->id]);
         StudentSubject::create(['academic_term_id' => $activeTerm->id, 'class' => '4/1', 'subject_id' => $subjSci->id, 'teacher_id' => $teacher2->id]);
         StudentSubject::create(['academic_term_id' => $activeTerm->id, 'class' => '4/1', 'subject_id' => $subjThai->id, 'teacher_id' => $teacher3->id]);
+        StudentSubject::create(['academic_term_id' => $activeTerm->id, 'class' => '4/1', 'subject_id' => $subjComp->id, 'teacher_id' => $mockTeacher->id]);
         StudentSubject::create(['academic_term_id' => $activeTerm->id, 'class' => '5/1', 'subject_id' => $subjEng->id, 'teacher_id' => $teacher1->id]);
         StudentSubject::create(['academic_term_id' => $activeTerm->id, 'class' => '5/1', 'subject_id' => $subjComp->id, 'teacher_id' => $teacher2->id]);
 
@@ -144,6 +169,7 @@ class DatabaseSeeder extends Seeder
             [$student1, $teacher1, $subjMath, [5, 4, 5, 4, 5], 'ครูสอนเข้าใจง่ายมากครับ อธิบายละเอียดดี'],
             [$student2, $teacher1, $subjMath, [4, 5, 4, 5, 4], 'อยากให้มีแบบฝึกหัดทบทวนก่อนสอบเพิ่มเติมค่ะ'],
             [$student2, $teacher2, $subjSci, [5, 5, 4, 5, 5], 'การทดลองสนุกและช่วยให้เข้าใจบทเรียนมากขึ้นค่ะ'],
+            [$student2, $mockTeacher, $subjComp, [5, 4, 5, 5, 4], 'ตัวอย่างข้อเสนอแนะสำหรับบัญชีครูทดสอบ 11111'],
         ];
 
         foreach ($seedEvaluations as [$student, $teacher, $subject, $scores, $comment]) {
