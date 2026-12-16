@@ -5,8 +5,7 @@
 @section('content')
 <div class="max-w-2xl">
     <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-        <p class="text-xs font-semibold text-[#FF67A4]">จัดการผู้ใช้งาน</p>
-        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#111111]">แก้ไขข้อมูลผู้ใช้งาน</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">แก้ไขข้อมูลผู้ใช้งาน</h1>
         <p class="mt-1 text-sm text-[#52525B]">{{ $user->full_name }} ({{ $user->first_pass_id }})</p>
     </div>
 

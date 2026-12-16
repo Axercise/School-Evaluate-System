@@ -12,8 +12,7 @@
 </div>
 
 <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-    <p class="text-xs font-semibold text-[#FF67A4]">ตรวจสอบแบบประเมินรายบุคคล · {{ $evaluation->academicTerm?->name }}</p>
-    <h1 class="mt-2 text-2xl font-bold text-[#111111]">
+    <h1 class="text-xl sm:text-2xl font-bold text-[#111111]">
         {{ $evaluation->subject->subject_code }} {{ $evaluation->subject->subject_name }}
     </h1>
     <p class="mt-1 text-sm text-[#111111]">ครูผู้สอน: <span class="font-semibold">{{ $evaluation->teacher->full_name }}</span></p>

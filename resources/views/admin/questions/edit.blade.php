@@ -5,8 +5,7 @@
 @section('content')
 <div class="max-w-xl">
     <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-        <p class="text-xs font-semibold text-[#FF67A4]">จัดการข้อคำถาม</p>
-        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#111111]">แก้ไขข้อคำถามแบบประเมิน</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">แก้ไขข้อคำถามแบบประเมิน</h1>
     </div>
 
     <form method="POST" action="{{ route('admin.questions.update', $question) }}" class="border border-[#E5E5E7] bg-white rounded-xl overflow-hidden shadow-2xs p-6 space-y-5">

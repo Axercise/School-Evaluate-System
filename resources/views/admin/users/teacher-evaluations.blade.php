@@ -20,8 +20,7 @@
 </div>
 
 <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-    <p class="text-xs font-semibold text-[#FF67A4]">ผลการประเมินครูผู้สอน · {{ $selectedTerm?->name }}</p>
-    <h1 class="mt-2 text-2xl font-bold text-[#111111]">{{ $user->full_name }}</h1>
+    <h1 class="text-xl sm:text-2xl font-bold text-[#111111]">{{ $user->full_name }}</h1>
     <p class="mt-1 text-sm text-[#52525B] tabular-nums">รหัสประจำตัวครู {{ $user->first_pass_id }}</p>
 </div>
 

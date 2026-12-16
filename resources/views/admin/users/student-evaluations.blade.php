@@ -21,8 +21,7 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-3 border border-[#E5E5E7] bg-white rounded-xl overflow-hidden shadow-2xs mb-8">
     <div class="sm:col-span-2 p-6 border-b sm:border-b-0 sm:border-r border-[#E5E5E7]">
-        <p class="text-xs font-semibold text-[#FF67A4]">ผลการประเมินของนักเรียน · {{ $selectedTerm?->name }}</p>
-        <h1 class="mt-2 text-2xl font-bold text-[#111111]">{{ $user->full_name }}</h1>
+        <h1 class="text-xl sm:text-2xl font-bold text-[#111111]">{{ $user->full_name }}</h1>
         <p class="mt-1 text-sm text-[#52525B] tabular-nums">ม.{{ $user->class ?: '-' }} เลขที่ {{ $user->no ?: '-' }} · รหัส {{ $user->first_pass_id }}</p>
     </div>
     <div class="p-6 bg-[#F7F7F8]">

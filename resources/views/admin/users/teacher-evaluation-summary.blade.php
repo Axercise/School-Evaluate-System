@@ -23,8 +23,7 @@
 </div>
 
 <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-    <p class="text-xs font-semibold text-[#FF67A4]">สรุปผลประเมิน (ผู้ดูแลระบบ) · {{ $selectedTerm?->name ?? 'ทุกภาคเรียน' }}</p>
-    <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">
         {{ $subject->subject_code }} {{ $subject->subject_name }}
     </h1>
     <p class="mt-1 text-sm text-[#52525B]">ครูผู้สอน: {{ $user->full_name }} (รหัส {{ $user->first_pass_id }})</p>

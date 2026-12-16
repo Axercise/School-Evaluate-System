@@ -12,8 +12,7 @@
     </div>
 
     <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-        <p class="text-xs font-semibold text-[#FF67A4]">นำเข้าข้อมูลจำนวนมาก</p>
-        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#111111]">นำเข้าผู้ใช้งานด้วยไฟล์ CSV</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">นำเข้าผู้ใช้งานด้วยไฟล์ CSV</h1>
         <p class="mt-1 text-sm text-[#52525B]">รองรับการนำเข้านักเรียนและครูพร้อมกันทีละหลายพันรายชื่อ โดยระบบจะเข้ารหัสรหัสผ่านด้วย bcrypt และปกปิดเลขบัตรประชาชนอัตโนมัติ</p>
     </div>
 

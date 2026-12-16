@@ -4,8 +4,7 @@
 
 @section('content')
 <div class="pb-6 border-b border-[#E5E5E7] mb-8">
-    <p class="text-xs font-semibold text-[#FF67A4]">ตั้งค่าระบบ</p>
-    <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#111111]">จัดการภาคเรียนและช่วงเวลาประเมิน</h1>
+    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">จัดการภาคเรียนและช่วงเวลาประเมิน</h1>
     <p class="mt-1 text-sm text-[#52525B]">สร้างภาคเรียนใหม่เพื่อเก็บประวัติการประเมินแยกตามเทอม และเปิด-ปิดการส่งแบบประเมินได้ตลอดเวลา</p>
 </div>
 

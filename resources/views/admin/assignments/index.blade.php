@@ -5,8 +5,7 @@
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5E7] mb-6">
     <div>
-        <p class="text-xs font-semibold text-[#FF67A4]">จัดการตารางเรียน</p>
-        <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#111111]">รายวิชาและครูผู้สอนในแต่ละห้องเรียน</h1>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111]">รายวิชาและครูผู้สอนในแต่ละห้องเรียน</h1>
     </div>
 
     <a href="{{ route('admin.assignments.create', ['term_id' => $selectedTerm?->id]) }}"
