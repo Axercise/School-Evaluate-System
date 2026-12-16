@@ -1,4 +1,27 @@
-document.addEventListener('DOMContentLoaded', () => {
+const initApp = () => {
+    // 0. Theme Switch (Light / Dark) persisted in localStorage
+    const syncThemeButtons = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.setAttribute('title', isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด');
+        });
+    };
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const nextDark = !document.documentElement.classList.contains('dark');
+            document.documentElement.classList.toggle('dark', nextDark);
+            try {
+                localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            } catch (_) {
+                // ignore storage restrictions
+            }
+            syncThemeButtons();
+        });
+    });
+    syncThemeButtons();
+
     // 1. Confirmation dialog on destructive forms
     document.querySelectorAll('form[data-confirm]').forEach((form) => {
         form.addEventListener('submit', (e) => {
@@ -29,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const buttons = group.querySelectorAll('[data-tab-target]');
         buttons.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-tab-target');
                 buttons.forEach((b) => {
                     const active = b === btn;
                     b.setAttribute('aria-selected', String(active));
@@ -74,4 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
         roleSelect.addEventListener('change', syncRoleFields);
         syncRoleFields();
     }
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}

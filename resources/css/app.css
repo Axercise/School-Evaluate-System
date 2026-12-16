@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
@@ -18,15 +20,16 @@
 @layer base {
     html {
         font-family: var(--font-sans);
-        background-color: #FFFFFF;
+        background-color: #FAFAFB;
         color: #111111;
         -webkit-font-smoothing: antialiased;
     }
 
     body {
         margin: 0;
-        background-color: #FFFFFF;
+        background-color: #FAFAFB;
         color: #111111;
+        transition: background-color 150ms ease, color 150ms ease;
     }
 }
 
@@ -34,14 +37,186 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Signature soft floating card echoing the original design */
+.app-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    box-shadow: 0 7px 28px rgba(100, 100, 111, 0.1);
+}
+
+.btn-brand-gradient {
+    background-image: linear-gradient(to bottom right, rgb(255, 103, 164), #18181B);
+    color: #FFFFFF;
+}
+
+.btn-brand-gradient:hover {
+    filter: brightness(1.08);
+}
+
 /* Pink Likert rating cells */
 .likert-cell input[type="radio"]:checked + span {
     background-color: #FF67A4;
     color: #FFFFFF;
     border-color: #FF67A4;
+    box-shadow: 0 4px 12px rgba(255, 103, 164, 0.35);
 }
 
 .likert-cell input[type="radio"]:focus-visible + span {
     outline: 2px solid #FF67A4;
     outline-offset: 2px;
+}
+
+/* Theme switch icon visibility synced instantly with html.dark */
+[data-theme-icon="sun"] {
+    display: none;
+}
+
+html.dark [data-theme-icon="moon"] {
+    display: none;
+}
+
+html.dark [data-theme-icon="sun"] {
+    display: block;
+}
+
+/* Global Dark Mode Palette */
+html.dark {
+    background-color: #0F1115;
+    color: #F3F4F6;
+    color-scheme: dark;
+}
+
+html.dark body,
+html.dark .login-page-shell {
+    background-color: #0F1115;
+    color: #F3F4F6;
+}
+
+html.dark .app-card {
+    background-color: #181B22;
+    border-color: #2A303D;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .bg-white:not(body):not(.login-page-shell) {
+    background-color: #181B22;
+}
+
+html.dark .bg-\[\#F7F7F8\] {
+    background-color: #20242E;
+}
+
+html.dark .hover\:bg-\[\#F7F7F8\]:hover {
+    background-color: #252A36;
+}
+
+html.dark .border-\[\#E5E5E7\] {
+    border-color: #2C313E;
+}
+
+html.dark .divide-\[\#E5E5E7\] > :not(:last-child) {
+    border-color: #2C313E;
+}
+
+html.dark .border-black\/10,
+html.dark .border-black\/15 {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+html.dark .border-\[\#111111\] {
+    border-color: #4B5563;
+}
+
+html.dark .hover\:border-\[\#111111\]:hover {
+    border-color: #F3F4F6;
+}
+
+html.dark .text-\[\#111111\] {
+    color: #F3F4F6;
+}
+
+html.dark .text-\[\#111111\]\/80 {
+    color: rgba(243, 244, 246, 0.85);
+}
+
+html.dark .hover\:text-\[\#111111\]:hover {
+    color: #FFFFFF;
+}
+
+html.dark .text-\[\#52525B\] {
+    color: #A1A7B6;
+}
+
+html.dark .bg-\[\#111111\] {
+    background-color: #2B3140;
+    color: #F3F4F6;
+}
+
+html.dark .hover\:bg-\[\#111111\]:hover {
+    background-color: #374054;
+    color: #FFFFFF;
+}
+
+html.dark .hover\:bg-\[\#FF67A4\]:hover {
+    background-color: #FF67A4;
+    color: #FFFFFF;
+}
+
+html.dark #tab-scores .bg-\[\#111111\] {
+    background-color: #FF67A4;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+    background-color: #13161C;
+    color: #F3F4F6;
+    border-color: #2E3443;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #717889;
+}
+
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F3F4F6;
+    -webkit-box-shadow: 0 0 0 1000px #13161C inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+html.dark .likert-cell input[type="radio"]:not(:checked) + span {
+    background-color: #13161C;
+    color: #F3F4F6;
+    border-color: #2E3443;
+}
+
+html.dark .bg-\[\#FFF0F6\] {
+    background-color: #2D1824;
+}
+
+html.dark .bg-red-50 {
+    background-color: #2B1518;
+}
+
+html.dark .border-red-300 {
+    border-color: #7F1D1D;
+}
+
+html.dark .text-red-700 {
+    color: #FCA5A5;
+}
+
+html.dark .login-card-shell {
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    border: 1px solid #2C313E;
+}
+
+html.dark .illus-frame {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 14px;
+    padding: 0.5rem;
 }
